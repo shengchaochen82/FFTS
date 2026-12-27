@@ -1,343 +1,124 @@
-# <div align="center"><img src="https://img.icons8.com/color/96/artificial-intelligence.png" alt="FFTS Logo"/> Federated Foundation Models on Heterogeneous Time Series (FFTS)</div>
+[![FFTS · AAAI 2025](docs/ffts.svg)](https://ojs.aaai.org/index.php/AAAI/article/view/33739)
 
-<div align="center">
+<p align="center">
+  <strong>Federated Foundation Models on Heterogeneous Time Series</strong><br>
+  Shengchao&nbsp;Chen, Guodong&nbsp;Long, Jing&nbsp;Jiang, and Chengqi&nbsp;Zhang
+</p>
 
-**AAAI 2025** | [![arXiv](https://img.shields.io/badge/arXiv-2412.08906-b31b1b.svg)](https://arxiv.org/abs/2412.08906) [![AAAI](https://img.shields.io/badge/AAAI-2025-1f4b99.svg)](https://aaai.org/aaai-conference/) [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f.svg)](LICENSE)
+<p align="center">
+  <a href="https://ojs.aaai.org/index.php/AAAI/article/download/33739/35894"><strong>Paper</strong></a> ·
+  <a href="https://arxiv.org/abs/2412.08906">arXiv</a> ·
+  <a href="assest/Appendix%20-%20AAAI%2725.pdf">Appendix</a> ·
+  <a href="#code">Try FFTS</a> ·
+  <a href="#results">Results</a> ·
+  <a href="#data">Data</a> ·
+  <a href="#citation">Cite</a>
+</p>
 
-[![GitHub stars](https://img.shields.io/github/stars/shengchaochen82/FFTS?style=social)](https://github.com/shengchaochen82/FFTS/stargazers)
-[![GitHub forks](https://img.shields.io/github/forks/shengchaochen82/FFTS?style=social)](https://github.com/shengchaochen82/FFTS/network/members)
-[![GitHub issues](https://img.shields.io/github/issues/shengchaochen82/FFTS)](https://github.com/shengchaochen82/FFTS/issues)
-[![GitHub pull requests](https://img.shields.io/github/issues-pr/shengchaochen82/FFTS)](https://github.com/shengchaochen82/FFTS/pulls)
-
-[![Python](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-ee4c2c.svg)](https://pytorch.org/)
-[![Federated Learning](https://img.shields.io/badge/Federated-Learning-green.svg)](https://en.wikipedia.org/wiki/Federated_learning)
-
-**Official implementation for the AAAI'25 paper "Federated Foundation Models on Heterogeneous Time Series"**
-
-</div>
-
----
-
-## 📌 Table of Contents
-
-- [🚀 Overview](#-overview)
-- [✨ Key Features](#-key-features)
-- [🎯 Method](#-method)
-- [🛠️ Installation](#️-installation)
-- [⚡ Quick Start](#-quick-start)
-- [📁 Repository Structure](#-repository-structure)
-- [🎓 Citation](#-citation)
-- [🤝 Acknowledgments](#-acknowledgments)
-- [📜 License](#-license)
-
----
-
-## 🚀 Overview
-
-<div align="center">
-
-![Overview](assest/difference.png)
-
-</div>
-
-Training general-purpose time series foundation models across diverse domains is challenging due to **severe statistical heterogeneity**. **FFTS** tackles this with a federated learning formulation where each dataset owner is a client with its own local model.
-
-### 🎯 Core Innovation
-
-| Challenge | Solution |
-|-----------|----------|
-| ⚠️ Statistical heterogeneity across datasets | ✅ Client-specific local models |
-| ⚠️ Domain-specific patterns loss | ✅ Shared knowledge alignment |
-| ⚠️ Limited generalization | ✅ Dual-side regularization |
-| ⚠️ Single-task limitations | ✅ Unified adaptation architecture |
-
----
-
-
-## 🎯 Method
-
-### Architecture Overview
-
-<div align="center">
-
-![Architecture](assest/adaption.png)
-
-</div>
-
-### Pretraining Datasets
-
-<div align="center">
-
-![Datasets](assest/pretrain_data.png)
-
-</div>
-
-### Training Pipeline
+**FFTS** trains a shared time series model across datasets with different sampling rates and temporal patterns. Each client trains on one dataset. An adaptive trend module (ATM) combines experts at different timescales, and the client and server align the module's parameters across rounds.
 
 <details>
-<summary><strong>🔧 Detailed Training Process</strong></summary>
+<summary>How federated pretraining and downstream adaptation work</summary>
 
-```mermaid
-graph LR
-    A[Data Collection] --> B[Local Preprocessing]
-    B --> C[Client Model Training]
-    C --> D[Local Regularization]
-    D --> E[Model Upload]
-    E --> F[Server Aggregation]
-    F --> G[Global Regularization]
-    G --> H[Model Distribution]
-    H --> C
+![Comparison of pooled pretraining and federated learning across time series datasets.](assest/difference.png)
 
-    style A fill:#e1f5ff
-    style C fill:#e1f5ff
-    style F fill:#fff4e1
-    style H fill:#e1ffe1
-```
-
-**Key Components:**
-
-1. **Client-Side Training**
-   - Local model optimization on private data
-   - Client-specific pattern preservation
-   - Local regularization for knowledge alignment
-
-2. **Server-Side Aggregation**
-   - Secure model averaging
-   - Global knowledge alignment
-   - Federated model distribution
-
-3. **Regularization Mechanism**
-   - Dual-side alignment (client + server)
-   - Balances shared vs. domain-specific knowledge
-   - Ensures generalization across domains
+![Adapting the pretrained encoder to forecasting, imputation and anomaly detection.](assest/adaption.png)
 
 </details>
 
----
+## Code
 
-## 🛠️ Installation
-
-### Prerequisites
-
-- Python >= 3.8
-- PyTorch >= 2.0
-- CUDA (for GPU acceleration, recommended)
-
-### Setup
+Run a **CPU forward pass** from the repository root. This example uses a randomly initialized encoder and two synthetic series. It requires no datasets or checkpoints.
 
 ```bash
-# Clone the repository
-git clone https://github.com/shengchaochen82/FFTS.git
-cd FFTS
-
-# Create virtual environment
-python -m venv ffts_env
-source ffts_env/bin/activate  # On Windows: ffts_env\Scripts\activate
-
-# Install dependencies
-pip install -r requirements.txt
+python -m pip install torch numpy einops reformer-pytorch
 ```
 
-### Dependencies
+```python
+import torch
+from models.ffts_model import FFTSModel
+
+torch.manual_seed(42)
+model = FFTSModel(
+    feat_dim=1, max_len=192, d_model=64, n_heads=4, num_layers=1
+).eval()
+with torch.no_grad():
+    x = torch.randn(2, 192, 1)
+    y = model(x)
+print(y.shape)  # torch.Size([2, 192, 1])
+```
+
+Each output reconstructs its 192 input steps. Pass `return_features=True` to inspect the encoder output and attention weights alongside the reconstruction.
 
 <details>
-<summary><strong>📦 Requirements List</strong></summary>
+<summary>Follow the code from a local series to the server</summary>
 
-```txt
-torch>=2.0.0
-numpy>=1.21.0
-pandas>=1.3.0
-scikit-learn>=1.0.0
-matplotlib>=3.4.0
-tensorboard>=2.8.0
-```
+1. [Patch embedding and reconstruction](models/ffts_model.py#L231-L275) normalize each series, encode overlapping patches and restore the original scale.
+2. [Timescale experts](models/ffts_model.py#L20-L110) transform the patches. The [gating network](flcore/layers/Transformer_EncDec.py#L135-L190) computes weights from the trend and seasonal components.
+3. [Client training](flcore/clients/clientffts.py#L23-L53) combines masked reconstruction with ATM alignment. The [server](flcore/servers/serverffts.py) coordinates clients and aggregates their updates.
 
 </details>
 
----
+> [!NOTE]
+> The example above runs the model directly. The full [federated runner](main.py) still needs the `pre_loader_m4` module imported by the [data loader](data_provider/load_utils.py#L12), a [`num_classes` setting](flcore/servers/serverbase.py#L17) and a matching [client loader call](flcore/clients/clientffts.py#L119).
 
-## ⚡ Quick Start
+## Results
 
-### 1️⃣ Prepare Data
+The [AAAI 2025 paper](https://ojs.aaai.org/index.php/AAAI/article/view/33739) reports the following averages on downstream datasets held out of pretraining. **FFTS-Cen** uses centralized training.
 
-```bash
-# Download datasets from Monash Time Series Repo
-# Visit: https://forecastingdata.org/
-
-# Follow preprocessing steps in the notebook
-jupyter notebook preprocessing.ipynb
-```
-
-> 💡 **Tip**: The `preprocessing.ipynb` notebook provides unified preprocessing for all supported datasets.
-
-### 2️⃣ Run Training
-
-```bash
-# Basic pretraining command
-python main.py \
-  --task pretrain \
-  --task_note demo_run \
-  --is_training 1 \
-  --algorithm FFTS \
-  --dataset weather \
-  --global_rounds 10 \
-  --local_epochs 5
-```
-
-### 3️⃣ Configuration Options
+| Task | FFTS | FFTS-Cen |
+| :--- | ---: | ---: |
+| [Forecasting](https://ojs.aaai.org/index.php/AAAI/article/download/33739/35894#page=6) · MSE ↓ | **0.473** | 0.475 |
+| [Imputation](https://ojs.aaai.org/index.php/AAAI/article/download/33739/35894#page=7) · MSE ↓ | **0.034** | 0.035 |
+| [Anomaly detection](https://ojs.aaai.org/index.php/AAAI/article/download/33739/35894#page=7) · F1 ↑ | **88.10** | 87.69 |
 
 <details>
-<summary><strong>⚙️ Advanced Configuration</strong></summary>
+<summary>Evaluation settings and FedAvg scores</summary>
 
-| Argument | Description | Default |
-|----------|-------------|---------|
-| `--task` | Task type (pretrain, forecasting, imputation, anomaly_detection) | `pretrain` |
-| `--dataset` | Dataset name (weather, traffic, electricity, etc.) | `weather` |
-| `--algorithm` | Federated algorithm (FFTS, FedAvg) | `FFTS` |
-| `--global_rounds` | Number of federated learning rounds | `10` |
-| `--local_epochs` | Local training epochs per client | `5` |
-| `--batch_size` | Training batch size | `32` |
-| `--learning_rate` | Learning rate | `0.001` |
-| `--num_clients` | Number of federated clients | `10` |
-
-#### Example: Forecasting Task
-
-```bash
-python main.py \
-  --task long_term_forecast \
-  --task_note weather_forecast \
-  --is_training 1 \
-  --algorithm FFTS \
-  --dataset weather \
-  --pred_len 96 \
-  --seq_len 96
-```
-
-#### Example: Imputation Task
-
-```bash
-python main.py \
-  --task imputation \
-  --task_note weather_impute \
-  --is_training 1 \
-  --algorithm FFTS \
-  --dataset weather \
-  --mask_rate 0.2
-```
-
-#### Example: Anomaly Detection
-
-```bash
-python main.py \
-  --task anomaly_detection \
-  --task_note traffic_anomaly \
-  --is_training 1 \
-  --algorithm FFTS \
-  --dataset traffic
-```
+- **Table 3** averages forecasts across six datasets and four horizons per dataset. FedAvg scored 0.489 MSE.
+- **Table 6** averages imputation errors on five datasets with 12.5%, 25%, 37.5% and 50% of time points masked. FedAvg scored 0.038 MSE.
+- **Table 7** reports F1 scores on SMD, MSL, SMAP, SWaT and PSM. FedAvg averaged 87.59.
 
 </details>
 
----
+## Data
 
-## 📁 Repository Structure
+The paper uses **18 pretraining datasets**, one per client. See the [dataset overview](assest/pretrain_data.png), [appendix](assest/Appendix%20-%20AAAI%2725.pdf) and [Monash Time Series Forecasting Repository](https://forecastingdata.org/).
 
-```text
-FFTS/
-├── 📂 data_provider/           # Dataset loading and preprocessing
-│   ├── data_base.py           # Base dataset class
-│   ├── monash_data.py         # Monash dataset loader
-│   └── pre_loader.py          # Data preprocessing utilities
-│
-├── 📂 flcore/                  # Federated learning core components
-│   ├── servers/               # Server implementations
-│   │   ├── serveravg.py       # FedAvg server
-│   │   └── serverffts.py      # FFTS server
-│   ├── clients/               # Client implementations
-│   │   ├── clientbase.py      # Base client class
-│   │   └── clientavg.py       # FedAvg client
-│   └── layers/                # Neural network layers
-│       ├── Transformer_EncDec.py
-│       ├── SelfAttention_Family.py
-│       └── Embed.py
-│
-├── 📂 models/                  # Model definitions
-│   └── ffts_model.py          # FFTS model architecture
-│
-├── 📂 utils/                   # Utilities and helpers
-│   ├── metrics.py             # Evaluation metrics
-│   ├── tools.py               # Helper functions
-│   ├── losses.py              # Loss functions
-│   └── timefeatures.py        # Time feature extraction
-│
-├── 📂 assest/                  # Assets (images, diagrams)
-│   ├── difference.png         # Architecture diagram
-│   ├── adaption.png           # Adaptation architecture
-│   └── pretrain_data.png      # Dataset visualization
-│
-├── preprocessing.ipynb         # Unified preprocessing notebook
-├── main.py                     # Training entry point
-├── requirements.txt            # Python dependencies
-├── LICENSE                     # MIT License
-└── README.md                   # This file
-```
+The [pretraining loader](data_provider/load_utils.py#L21-L38) reads a JSON mapping from one-based client IDs to filenames. For example, with `--dataset monash` and two clients, put the files under `dataset/monash/` and save the following mapping as `dataset/monash.json`.
 
----
-
-## 📜 Citation
-
-If you find this work useful, please cite our paper:
-
-```bibtex
-@inproceedings{chen2025federated,
-  title={Federated foundation models on heterogeneous time series},
-  author={Chen, Shengchao and Long, Guodong and Jiang, Jing and Zhang, Chengqi},
-  booktitle={Proceedings of the AAAI Conference on Artificial Intelligence},
-  volume={39},
-  number={15},
-  pages={15839--15847},
-  year={2025},
-  organization={AAAI Press}
+```json
+{
+  "1": "weather_dataset.tsf",
+  "2": "traffic_hourly_dataset.tsf"
 }
 ```
 
-<details>
-<summary><strong>📊 Altmetrics</strong></summary>
+Use the filenames of your local downloads. The [reader](data_provider/pre_loader.py#L125-L165) accepts TSF files and selected NumPy arrays. The [preprocessing notebook](preprocessing.ipynb) illustrates a separate NPZ conversion workflow.
 
-[![arXiv Citation](https://img.shields.io/badge/arXiv-citations-green)](https://scholar.google.com/scholar?q=Federated+Foundation+Models+on+Heterogeneous+Time+Series)
+## Citation
+
+[AAAI 2025 · Vol. 39, No. 15 · pp. 15839–15847](https://doi.org/10.1609/aaai.v39i15.33739)
+
+<details>
+<summary>Copy BibTeX</summary>
+
+```bibtex
+@inproceedings{chen2025federated,
+  title     = {Federated Foundation Models on Heterogeneous Time Series},
+  author    = {Chen, Shengchao and Long, Guodong and Jiang, Jing
+               and Zhang, Chengqi},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume    = {39},
+  number    = {15},
+  pages     = {15839--15847},
+  year      = {2025},
+  doi       = {10.1609/aaai.v39i15.33739}
+}
+```
 
 </details>
 
----
+FFTS builds on [Time-Series-Library](https://github.com/thuml/Time-Series-Library) and [PFLlib](https://github.com/TsingZ0/PFLlib). See also [FederatedScope](https://github.com/alibaba/FederatedScope).
 
-## 🤝 Acknowledgments
-
-> [!NOTE]
-> **Development Status**: We are continuously improving the codebase. Some interfaces may change as we enhance the framework.
-
-This work was inspired and supported by:
-
-- 🙏 **[Time-Series-Library](https://github.com/thuml/Time-Series-Library)** - Excellent time series modeling framework
-- 🙏 **[PFLlib](https://github.com/TsingZ0/PFLlib)** - Personalized federated learning library
-- 🙏 **[Monash Time Series Repository](https://forecastingdata.org/)** - Comprehensive time series datasets
-
----
-
-## 📜 License
-
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
-
-
----
-
-## 🔗 Related Projects
-
-- [Time-Series-Library](https://github.com/thuml/Time-Series-Library) - A unified library for time series analysis
-- [PFLlib](https://github.com/TsingZ0/PFLlib) - Personalized federated learning library
-- [FederatedScope](https://github.com/alibaba/FederatedScope) - A comprehensive federated learning platform
-
-
-
-
-</div>
+[MIT license](LICENSE) · [Report an issue](https://github.com/shengchaochen82/FFTS/issues) · [Back to code](#code)

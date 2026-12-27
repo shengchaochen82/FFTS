@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 296" width="1200" height="296" role="img" aria-labelledby="title desc">
+  <title id="title">FFTS · AAAI 2025</title>
+  <desc id="desc">Three illustrative time series with different frequencies enter a shared model through overlapping patches.</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".28">
+      <stop stop-color="#0d1834"/><stop offset=".52" stop-color="#14214a"/><stop offset="1" stop-color="#352571"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#728cff" stop-opacity=".38"/><stop offset="1" stop-color="#3e48af" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade">
+      <stop stop-color="#121e41" stop-opacity="0"/><stop offset=".32" stop-color="#111d3f"/><stop offset=".63" stop-color="#111d3f"/><stop offset="1" stop-color="#111d3f" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M0 28V0H28" fill="none" stroke="#c4d3ff" stroke-opacity=".15"/>
+    </pattern>
+    <pattern id="ticks" width="28" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 0V10M7 0V4M14 0V4M21 0V4" stroke="#d0dbff" stroke-opacity=".44"/>
+    </pattern>
+    <clipPath id="frame"><rect width="1200" height="296" rx="18"/></clipPath>
+    <path id="fast" d="M-10 67L26 68 40 62 53 68 72 64 88 73 99 40 107 98 115 65 138 65 147 59 155 69 180 63 190 72 201 36 209 92 218 66 236 67 250 60 261 69 281 64 292 75 302 39 310 97 318 65 342 66 355 57 362 70 382 64 394 74 405 30 413 99 421 65 454 67 480 64"/>
+    <path id="slow" d="M-4 232C45 235 67 191 124 210S191 253 245 236 308 198 354 217 424 250 480 231"/>
+    <path id="mid" d="M-4 148C22 148 32 173 55 148S90 118 112 148 152 175 171 148 209 118 232 148 275 174 294 148 333 116 355 148 395 176 416 148 450 115 480 148"/>
+    <g id="encoder">
+      <rect x="-31" y="-43" width="62" height="86" rx="10" fill="#222a56" stroke="#dcd9ff" stroke-width="2.5"/>
+      <path d="M-18 -23H19M-18 -8H19M-18 7H19M-18 22H19" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="296" fill="url(#sky)"/>
+    <ellipse cx="980" cy="156" rx="450" ry="290" fill="url(#light)"/>
+    <rect x="420" width="780" height="296" fill="url(#grid)"/>
+    <rect x="476" width="512" height="12" fill="url(#ticks)"/>
+    <rect x="476" width="512" height="12" fill="url(#ticks)" transform="translate(0 296) scale(1 -1)"/>
+    <g fill="none" stroke-width="2" opacity=".45">
+      <path d="M0 241Q72 178 154 260T316 253 480 265" stroke="#84aaff"/>
+      <path d="M0 236Q72 173 154 255T316 248 480 260" stroke="#84aaff"/>
+      <path d="M0 231Q72 168 154 250T316 243 480 255" stroke="#84aaff"/>
+      <path d="M0 226Q72 163 154 245T316 238 480 250" stroke="#84aaff"/>
+    </g>
+    <g transform="translate(460)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke-width="18" opacity=".11">
+        <use href="#fast" stroke="#89e6ff"/><use href="#mid" stroke="#d7bcff"/><use href="#slow" stroke="#ffc781"/>
+      </g>
+      <g stroke-width="3.6">
+        <use href="#fast" stroke="#7fe3ff"/><use href="#mid" stroke="#d5baff"/><use href="#slow" stroke="#ffcd83"/>
+      </g>
+      <g fill-opacity=".14" stroke-width="1.7">
+        <rect x="164" y="24" width="84" height="82" rx="6" fill="#57d7ff" stroke="#94e8ff"/>
+        <rect x="267" y="110" width="116" height="76" rx="6" fill="#b493ff" stroke="#dbcaff"/>
+        <rect x="121" y="192" width="156" height="76" rx="6" fill="#ffbc76" stroke="#ffd79d"/>
+      </g>
+      <g stroke-width="2.5" stroke-dasharray="5 7">
+        <path d="M480 64C545 64 525 148 597 148" stroke="#7fe3ff"/>
+        <path d="M480 148H597" stroke="#d5baff"/>
+        <path d="M480 231C545 231 525 148 597 148" stroke="#ffcd83"/>
+      </g>
+      <g stroke="#171f48" stroke-width="3">
+        <circle cx="480" cy="64" r="8" fill="#7fe3ff"/><circle cx="480" cy="148" r="8" fill="#d5baff"/><circle cx="480" cy="231" r="8" fill="#ffcd83"/>
+      </g>
+      <use href="#encoder" x="664" y="128" color="#afabff"/>
+      <use href="#encoder" x="646" y="148" color="#99caff"/>
+      <use href="#encoder" x="628" y="168" color="#96ecf5"/>
+    </g>
+    <rect x="180" width="392" height="296" fill="url(#fade)"/>
+    <path d="M70 78H135" stroke="#97ddff" stroke-width="4"/>
+    <g font-family="Helvetica,Arial,sans-serif" font-weight="700">
+      <text x="162" y="87" font-size="27" letter-spacing="5" fill="#ebf5ff">AAAI 2025</text>
+      <text x="56" y="225" font-size="147" letter-spacing="-1" fill="#f9fcff">FF<tspan fill="#b7b1ff">TS</tspan></text>
+    </g>
+  </g>
+</svg>
